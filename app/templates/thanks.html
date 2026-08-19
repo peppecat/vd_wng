@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Спасибо — Before the Day{% endblock %}
+{% block step %}03 / 03{% endblock %}
+
+{% block content %}
+<style>
+  /* Стили для выпадающего блока */
+  .info-accordion {
+    margin: 50px auto 30px;
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+  }
+  
+  .info-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    transition: all 0.3s ease;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    text-align: left;
+  }
+  
+  .info-toggle:hover {
+    background: rgba(0, 0, 0, 0.02);
+  }
+  
+  .info-toggle .chevron {
+    transition: transform 0.3s ease;
+    font-size: 12px;
+    color: #999;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+  
+  .info-toggle.active .chevron {
+    transform: rotate(180deg);
+  }
+  
+  .info-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: transparent;
+  }
+  
+  .info-content.active {
+    max-height: 500px;
+    transition: max-height 0.5s ease-in;
+  }
+  
+  .info-content-inner {
+    padding: 0 24px 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  
+  .info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    margin: 20px 0 16px;
+    font-style: italic;
+    text-align: left;
+  }
+  
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    text-align: left;
+  }
+  
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+  }
+  
+  .info-list li:last-child {
+    margin-bottom: 0;
+  }
+  
+  .info-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-top: 1px;
+  }
+  
+  .info-text {
+    flex: 1;
+    text-align: left;
+  }
+  
+  .info-text strong {
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .info-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    margin: 20px 0;
+  }
+  
+  .info-footer {
+    font-size: 13px;
+    color: #999;
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.2px;
+    text-align: left;
+  }
+</style>
+
+<section class="hero thanks">
+  <div class="thank-mark">✓</div>
+
+  <div class="eyebrow">THANK YOU, GUEST</div>
+
+  <h1>Спасибо<br><em>за ответы.</em></h1>
+
+  <p class="lead">
+    Мы всё получили. Теперь сможем заранее учесть ваши пожелания
+    и сделать этот день комфортным и красивым для всех.
+  </p>
+
+  <!-- Выпадающий блок с информацией о приглашении -->
+  <div class="info-accordion">
+    <button class="info-toggle" onclick="toggleInfo(this)">
+      <span>Когда и как я получу приглашение?</span>
+      <span class="chevron">▼</span>
+    </button>
+    
+    <div class="info-content" id="infoContent">
+      <div class="info-content-inner">
+        <div class="info-title">Детали приглашения</div>
+        
+        <ul class="info-list">
+          <li>
+            <span class="info-icon">📅</span>
+            <span class="info-text">
+              За <strong>2-3 недели</strong> до торжества мы направим официальное приглашение
+            </span>
+          </li>
+          
+          <li>
+            <span class="info-icon">💌</span>
+            <span class="info-text">
+              Приглашение придет <strong>в мессенджер</strong> или на почту
+            </span>
+          </li>
+          
+          <li>
+            <span class="info-icon">📍</span>
+            <span class="info-text">
+              Внутри будет <strong>точный адрес</strong> и время начала
+            </span>
+          </li>
+          
+          <li>
+            <span class="info-icon">🗺️</span>
+            <span class="info-text">
+              Добавим <strong>карту проезда</strong> и контакты для связи
+            </span>
+          </li>
+        </ul>
+        
+        <div class="info-divider"></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="button secondary" href="{{ url_for('main.intro') }}">
+    Вернуться в начало
+  </a>
+</section>
+
+<script>
+  function toggleInfo(button) {
+    const content = document.getElementById('infoContent');
+    button.classList.toggle('active');
+    content.classList.toggle('active');
+  }
+</script>
+{% endblock %}

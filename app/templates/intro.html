@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Для наших гостей — Before the Day{% endblock %}
+{% block step %}01 / 03{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A LITTLE NOTE FOR OUR GUESTS</div>
+
+  <h1>Мы готовим этот день<br><em>вместе с вами.</em></h1>
+
+  <p class="lead">
+    Хотим, чтобы вам было уютно, вкусно и весело.
+    Поэтому перед свадьбой зададим несколько вопросов —
+    ваши ответы помогут нам позаботиться о важных деталях.
+  </p>
+
+  <a class="button" href="{{ url_for('main.questions') }}">
+    Заполнить анкету <span>→</span>
+  </a>
+
+  <div class="hero-note">
+    Займёт около 3–5 минут · ответы увидят только организаторы
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Анкета гостя — Before the Day{% endblock %}
+{% block step %}02 / 03{% endblock %}
+
+{% block content %}
+<style>
+  /* Предотвращение горизонтального скролла */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Адаптивность только для мобильных устройств */
+  @media (max-width: 767px) {
+    .form-page {
+      padding: 20px 16px 40px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    
+    h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      word-wrap: break-word;
+      margin-bottom: 12px;
+      font-weight: 600; /* ДОБАВЛЕНО: Явное задание жирности (совпадает с ПК версией) */
+    }
+    
+    .lead {
+      font-size: 16px;
+      word-wrap: break-word;
+      margin-bottom: 24px;
+    }
+    
+    .question {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 28px;
+    }
+    
+    .question-label {
+      font-size: 16px;
+      line-height: 1.4;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      margin-bottom: 10px;
+    }
+    
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 50px;
+      max-height: 100px;
+      resize: vertical;
+      padding: 10px 14px;
+      font-size: 16px;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+    
+    .radio-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .radio-option input[type="radio"],
+    .radio-option input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+    }
+    
+    .radio-option span {
+      flex: 1;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    
+    .button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 20px;
+      font-size: 15px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+  }
+  
+  /* Маленькие мобильные (iPhone SE, etc.) */
+  @media (max-width: 380px) {
+    .form-page {
+      padding: 15px 12px 30px;
+    }
+    
+    h1 {
+      font-size: 28px;
+      font-weight: 600; /* ДОБАВЛЕНО: Зеркально для маленьких экранов */
+    }
+    
+    .question-label {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="form-page">
+  <div class="eyebrow">A FEW THINGS FOR OUR GUESTS</div>
+
+  <h1>Помогите нам сделать<br><em>этот день идеальным</em></h1>
+
+  <p class="lead">
+    Несколько тёплых вопросов, чтобы этот день стал уютным для каждого.
+  </p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('main.questions') }}" class="questions">
+
+    {% for q in questions %}
+    <div class="question">
+
+      <div class="question-label">
+        {{ loop.index }}. {{ q.label }}
+        {% if q.required %}
+          <span class="required">*</span>
+        {% endif %}
+      </div>
+
+      {% if q.type == "textarea" %}
+
+        <textarea
+          name="{{ q.id }}"
+          rows="2"
+          placeholder="{{ q.placeholder }}"
+          {% if q.required %}required{% endif %}
+        ></textarea>
+
+      {% elif q.type == "text" %}
+
+        <input
+          type="text"
+          name="{{ q.id }}"
+          placeholder="{{ q.placeholder }}"
+          {% if q.required %}required{% endif %}
+        >
+
+      {% elif q.type == "radio" %}
+
+        <div class="radio-grid">
+          {% for option in q.options %}
+          <label class="radio-option">
+            <input
+              type="radio"
+              name="{{ q.id }}"
+              value="{{ option }}"
+              {% if q.required %}required{% endif %}
+            >
+            <span>{{ option }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+      {% elif q.type == "checkbox" %}
+
+        <div class="radio-grid checkbox-grid">
+          {% for option in q.options %}
+          <label class="radio-option checkbox-option">
+            <input
+              type="checkbox"
+              name="{{ q.id }}"
+              value="{{ option }}"
+            >
+            <span>{{ option }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <button class="button" type="submit">
+      Отправить ответы <span>→</span>
+    </button>
+
+  </form>
+</section>
+{% endblock %}
